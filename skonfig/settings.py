@@ -20,7 +20,7 @@
 
 import os
 
-import skonfig.autil
+import skonfig.util.archiving
 import skonfig.logging
 
 _logger = skonfig.logging.getLogger(__name__)
@@ -151,9 +151,9 @@ class archiving_setting(any_setting):
             return value
 
         if isinstance(value, str):
-            value = skonfig.autil.mode_from_str(value)
+            value = skonfig.util.archiving.mode_from_str(value)
         elif type(value) is type \
-                and issubclass(value, skonfig.autil.ArchivingMode):
+                and issubclass(value, skonfig.util.archiving.ArchivingMode):
             pass
         else:
             raise ValueError("invalid archiving mode: %r" % (value))

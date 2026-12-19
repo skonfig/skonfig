@@ -22,7 +22,7 @@
 import logging
 import os
 
-import skonfig.autil
+import skonfig.util.archiving
 
 import tests as test
 
@@ -314,17 +314,17 @@ class ArchivingSettingTestCase(test.SkonfigTestCase):
         with self.assertRaises(ValueError):
             self.archiving_setting = None
         self.assertEqual(self.archiving_setting,
-                         skonfig.autil.mode_from_str("tar"))
+                         skonfig.util.archiving.mode_from_str("tar"))
 
     def test_assigning_valid_modes(self):
-        for m in skonfig.autil.archiving_modes:
+        for m in skonfig.util.archiving.archiving_modes:
             if not m.is_supported():
                 continue
             self.archiving_setting = m.name()
             self.assertEqual(self.archiving_setting, m)
 
     def test_raises_if_mode_not_supported(self):
-        orig = skonfig.autil.TAR
+        orig = skonfig.util.archiving.TAR
         self.archiving_setting = orig
         self.assertEqual(self.archiving_setting, orig)
 
@@ -465,7 +465,7 @@ class SettingsTestCase(test.SkonfigTestCase):
 
     def assert_defaults(self, settings):
         self.assertEqual(settings.archiving_mode,
-                         skonfig.autil.mode_from_str("tar"))
+                         skonfig.util.archiving.mode_from_str("tar"))
         self.assertEqual(settings.cache_path_pattern, "%N")
         self.assertEqual(settings.colored_output, False)
         self.assertEqual(settings.conf_dir, [])
