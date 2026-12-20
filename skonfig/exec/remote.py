@@ -164,17 +164,17 @@ class Remote:
             self.mkdir(destination, umask=umask)
             used_archiving = False
             if self.archiving_mode is not None:
-                import skonfig.autil
+                import skonfig.util.archiving
 
                 self.log.trace("Remote transfer in archiving mode")
 
                 # create archive
-                (tarpath, fcnt) = skonfig.autil.tar(
+                (tarpath, fcnt) = skonfig.util.archiving.tar(
                     source, self.archiving_mode)
                 if tarpath is None:
                     self.log.trace("Files count %d is lower than %d limit, "
                                    "skipping archiving",
-                                   fcnt, skonfig.autil.FILES_LIMIT)
+                                   fcnt, skonfig.util.archiving.FILES_LIMIT)
                 else:
                     self.log.trace("Archiving mode, tarpath: %s, file count: "
                                    "%s", tarpath, fcnt)

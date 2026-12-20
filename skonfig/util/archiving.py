@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 #
 # 2017 Darko Poljak (darko.poljak at gmail.com)
-# 2023,2025 Dennis Camera (dennis.camera at riiengineering.ch)
+# 2023,2025-2026 Dennis Camera (dennis.camera at riiengineering.ch)
 #
 # This file is part of skonfig.
 #
@@ -116,16 +116,16 @@ def tar(source, mode=TGZ):
         return (None, fcnt)
 
     tarmode = "w:%s" % (mode.tarmode)
-    (_, tarpath) = tempfile.mkstemp(suffix=mode.file_ext)
-    with tarfile.open(
-        tarpath,
-        tarmode,
-        dereference=True,
-        format=tarfile.USTAR_FORMAT
-    ) as tar:
-        if os.path.isdir(source):
-            for f in ilistdir(source, recursive=False):
-                tar.add(os.path.join(source, f), arcname=f)
-        else:
-            tar.add(source)
+    (tarfd, tarpath) = tempfile.mkstemp(suffix=mode.file_ext, text=False)
+    with os.fdopen(tarfd, "wb") as tarf:
+        tarf.seek(0, os.SEEK_SET)
+        with tarfile.open(
+                tarpath, tarmode, fileobj=tarf, dereference=True,
+                format=tarfile.USTAR_FORMAT) as tar:
+            if os.path.isdir(source):
+                for f in ilistdir(source, recursive=False):
+                    tar.add(os.path.join(source, f), arcname=f)
+            else:
+                tar.add(source)
+
     return (tarpath, fcnt)
